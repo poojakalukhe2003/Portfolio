@@ -1,85 +1,68 @@
-# 🌐 Premium Developer Portfolio
+# 🌐 Pooja Kalukhe — Developer Portfolio
 
-A modern, responsive, and award-style developer portfolio built using **React + TypeScript + Tailwind CSS** with smooth animations, glassmorphism UI, dark/light mode support, and interactive user experience.
+A modern and responsive developer portfolio built with React, TypeScript, Tailwind CSS, Framer Motion, and React Three Fiber.
 
----
+## 🚀 Live Demo
 
-## 🚀 Features
-
-- ⚡ Modern SaaS-inspired UI
-- 🎨 Glassmorphism design
-- 🌙 Dark / Light theme toggle
-- 📱 Fully responsive design
-- ✨ Smooth animations using Framer Motion
-- 🧊 3D Hero section using React Three Fiber
-- 💼 Premium Projects showcase
-- 🛠 Interactive Skills section with tech logos
-- 📩 Functional Contact Form
-- 🔗 GitHub & LinkedIn integration
-- 📄 Resume download support
+🔗 https://portfolio-weld-eight-xj9auzjwbi.vercel.app
 
 ---
 
-# 🛠 Tech Stack
+## ✨ Features
 
-## Frontend
+- Modern glassmorphism UI
+- Fully responsive design
+- Dark / Light theme toggle
+- Smooth animations with Framer Motion
+- 3D interactive hero section
+- Premium project showcase
+- Skills section with tech logos
+- Resume download support
+- Contact form integration
+
+---
+
+## 🛠 Tech Stack
+
+### Frontend
 - React.js
 - TypeScript
 - Tailwind CSS
+- Vite
+
+### Animation & UI
 - Framer Motion
-
-## 3D & UI
 - React Three Fiber
-- Drei
 - React Icons
-
-## Form Handling
-- Web3Forms / EmailJS
-
-## Deployment
-- Vercel
 
 ---
 
-# 📂 Folder Structure
+## 📂 Project Structure
 
 ```bash
 src/
-│
 ├── components/
-│   ├── layout/
-│   ├── ui/
-│   ├── hero/
-│   ├── projects/
-│   ├── skills/
-│   └── contact/
-│
 ├── data/
-│   ├── profile.ts
-│   ├── projects.ts
-│   ├── skills.ts
-│   └── contact.ts
-│
-├── lib/
 ├── assets/
+├── lib/
 ├── App.tsx
 └── main.tsx
 ```
 
 ---
 
-# ⚙️ Installation
+## ⚙️ Installation
 
 Clone the repository:
 
 ```bash
-git clone https://github.com/your-username/portfolio.git
+git clone https://github.com/poojakalukhe2003/Portfolio.git
 ```
 
-Navigate into project folder:
+Navigate to project directory:
 
 ```bash
-cd portfolio
+cd Portfolio
 ```
 
 Install dependencies:
@@ -96,100 +79,20 @@ npm run dev
 
 ---
 
-# 📸 Adding Project Screenshots
-
-Place project images inside:
-
-```bash
-public/projects/
-```
-
-Example:
-
-```bash
-public/projects/task-manager.png
-public/projects/finance-dashboard.png
-public/projects/redux-dashboard.png
-```
-
----
-
-# 📄 Resume Setup
-
-Add your resume PDF inside:
-
-```bash
-public/resume.pdf
-```
-
----
-
-# 🔑 Environment Variables (Optional)
-
-If using EmailJS, create a `.env` file in the root directory:
-
-```env
-VITE_EMAILJS_SERVICE_ID=your_service_id
-VITE_EMAILJS_TEMPLATE_ID=your_template_id
-VITE_EMAILJS_PUBLIC_KEY=your_public_key
-```
-
----
-
-# 🚀 Build for Production
+## 🚀 Production Build
 
 ```bash
 npm run build
 ```
 
-Preview production build:
-
-```bash
-npm run preview
-```
-
 ---
 
-# 🌍 Deployment
+## 👩‍💻 Author
 
-This project can be deployed easily on:
+### Pooja Kalukhe
 
-- Vercel
-- Netlify
-- GitHub Pages
-
-Recommended:
-
-```bash
-Vercel
-```
-
----
-
-# 💡 Future Improvements
-
-- Blog section
-- Project filtering
-- Cursor-follow light effects
-- Page transitions
-- CMS integration
-- Multi-language support
-
----
-
-# 👩‍💻 Author
-
-## Pooja Kalukhe
-
-Frontend Developer passionate about building modern, scalable, and responsive web applications.
-
-### 🔗 Links
+Frontend Developer passionate about building modern, responsive, and user-friendly web applications.
 
 - GitHub: https://github.com/poojakalukhe2003
+- Portfolio: https://portfolio-weld-eight-xj9auzjwbi.vercel.app
 - Email: kalukhepooja85@gmail.com
-
----
-
-# ⭐ Support
-
-If you like this project, consider giving it a ⭐ on GitHub.
