@@ -1,7 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { profile } from '../../data/profile'
-import { viewTransition } from '../../lib/motion'
-import { cn } from '../../lib/cn'
+import { certifications, developerMetrics, education, profile } from '../../data/profile'
+import { staggerDelay, viewTransition } from '../../lib/motion'
 import { Section, SectionHeading } from '../layout/Section'
 import { GlassCard } from '../ui/GlassCard'
 
@@ -11,88 +10,160 @@ export function About() {
   return (
     <Section id="about" aria-label="About">
       <SectionHeading
-        eyebrow="About"
-        title="Building clear, usable frontends"
-        subtitle={`${profile.name} — ${profile.title.split('|')[0]?.trim() ?? 'Frontend Developer'}.`}
+        eyebrow="01 / About & Background"
+        title="Engineering interfaces with product clarity"
+        subtitle="Combining frontend craftsmanship with full-stack fundamentals, Figma-to-code systems, and AI & Data Science engineering training."
       />
-      <GlassCard className="p-7 sm:p-9 md:p-10 lg:p-12">
-        <div className="grid gap-10 md:grid-cols-[1fr_auto] md:items-start md:gap-12">
-          <motion.div
-            initial={{ opacity: 0, y: reduce ? 0 : 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-8% 0px', amount: 0.12 }}
-            transition={viewTransition(reduce, 0.55)}
-            className="space-y-6 text-left text-base leading-[1.75] text-zinc-700 dark:text-zinc-300 sm:text-[1.05rem] md:text-lg md:leading-[1.7]"
-          >
-            <p className="text-pretty">
-              I focus on React, TypeScript, and Tailwind CSS—shipping interfaces that stay readable under real
-              data and real users.
+
+      <div className="grid gap-6 lg:grid-cols-12">
+        <motion.div
+          initial={{ opacity: 0, y: reduce ? 0 : 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-8% 0px', amount: 0.1 }}
+          transition={viewTransition(reduce, 0.55)}
+          className="lg:col-span-7"
+        >
+          <GlassCard className="flex h-full flex-col justify-between p-6 sm:p-8 md:p-9">
+            <div className="space-y-5 text-left text-base leading-[1.75] text-zinc-700 dark:text-zinc-300">
+              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-700 dark:border-lime-400/30 dark:bg-lime-400/10 dark:text-lime-300">
+                Profile Summary
+              </div>
+              <p className="text-pretty">{profile.summary}</p>
+              <p className="text-pretty text-zinc-600 dark:text-zinc-400">
+                Following a Software Engineering Apprenticeship at{' '}
+                <strong className="font-semibold text-zinc-900 dark:text-white">thinkbridge</strong> and frontend
+                internships at <strong className="font-semibold text-zinc-900 dark:text-white">Ghackk Technologies</strong>{' '}
+                and <strong className="font-semibold text-zinc-900 dark:text-white">AjSpire Private Limited</strong>, I
+                turn Figma designs into reusable React &amp; Next.js components integrated with SQL, MongoDB, and
+                real-time Socket.IO workflows.
+              </p>
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#e4e2da] pt-6 dark:border-white/[0.08]">
+              <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                Direct:{' '}
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="font-medium text-emerald-700 underline-offset-2 hover:underline dark:text-lime-300"
+                >
+                  {profile.email}
+                </a>
+              </p>
+              <div className="flex items-center gap-4">
+                <a
+                  href={profile.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-mono text-xs font-semibold text-zinc-700 hover:text-emerald-700 dark:text-zinc-300 dark:hover:text-lime-300"
+                >
+                  GitHub ↗
+                </a>
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-mono text-xs font-semibold text-zinc-700 hover:text-emerald-700 dark:text-zinc-300 dark:hover:text-lime-300"
+                >
+                  LinkedIn ↗
+                </a>
+              </div>
+            </div>
+          </GlassCard>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: reduce ? 0 : 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-8% 0px', amount: 0.1 }}
+          transition={{ ...viewTransition(reduce, 0.55), delay: reduce ? 0 : staggerDelay(1, 0.08) }}
+          className="lg:col-span-5"
+        >
+          <GlassCard className="h-full p-6 sm:p-8">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-lime-300">
+              Engineering Snapshot
             </p>
-            <p className="text-pretty">
-              My public projects include a <strong className="font-semibold text-zinc-900 dark:text-white">collaborative task manager</strong> with{' '}
-              <strong className="font-semibold text-zinc-900 dark:text-white">Socket.IO</strong> for live updates, a{' '}
-              <strong className="font-semibold text-zinc-900 dark:text-white">finance dashboard</strong> for tracking
-              and visualization, and a <strong className="font-semibold text-zinc-900 dark:text-white">Redux CRUD dashboard</strong> for structured state
-              management.
+            <div className="mt-5 grid grid-cols-2 gap-3.5">
+              {developerMetrics.map((metric) => (
+                <div
+                  key={metric.label}
+                  className="rounded-2xl border border-[#e4e2da] bg-[#f7f6f2] p-4 dark:border-white/10 dark:bg-[#0e1015]"
+                >
+                  <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                    {metric.label}
+                  </p>
+                  <p className="mt-1.5 text-lg font-extrabold tracking-tight text-zinc-900 dark:text-[#f4f4ef] sm:text-xl">
+                    {metric.value}
+                  </p>
+                  <p className="mt-0.5 text-xs text-zinc-600 dark:text-zinc-400">{metric.detail}</p>
+                </div>
+              ))}
+            </div>
+          </GlassCard>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: reduce ? 0 : 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-8% 0px', amount: 0.1 }}
+          transition={{ ...viewTransition(reduce, 0.55), delay: reduce ? 0 : staggerDelay(2, 0.08) }}
+          className="lg:col-span-7"
+        >
+          <GlassCard className="h-full p-6 sm:p-8">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-lime-300">
+              Education
             </p>
-            <p className="text-pretty text-zinc-600 dark:text-zinc-400">
-              Reach me at{' '}
-              <a
-                href={`mailto:${profile.email}`}
-                className="font-medium text-violet-700 underline-offset-2 hover:underline dark:text-violet-300"
-              >
-                {profile.email}
-              </a>{' '}
-              or via the contact form below.
+            <div className="mt-5 space-y-4">
+              {education.map((edu) => (
+                <div
+                  key={edu.degree}
+                  className="flex flex-col justify-between gap-2 rounded-2xl border border-[#e4e2da] bg-[#f7f6f2] p-4 dark:border-white/10 dark:bg-[#0e1015] sm:flex-row sm:items-center"
+                >
+                  <div>
+                    <h3 className="text-sm font-bold text-zinc-900 dark:text-white sm:text-base">{edu.degree}</h3>
+                    <p className="mt-0.5 text-xs text-zinc-600 dark:text-zinc-400 sm:text-sm">{edu.institution}</p>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2 sm:flex-col sm:items-end sm:gap-1">
+                    <span className="rounded-lg bg-emerald-500/12 px-2.5 py-0.5 font-mono text-xs font-semibold text-emerald-700 dark:bg-lime-400/15 dark:text-lime-300">
+                      {edu.score}
+                    </span>
+                    <span className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">{edu.period}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </GlassCard>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: reduce ? 0 : 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-8% 0px', amount: 0.1 }}
+          transition={{ ...viewTransition(reduce, 0.55), delay: reduce ? 0 : staggerDelay(3, 0.08) }}
+          className="lg:col-span-5"
+        >
+          <GlassCard className="h-full p-6 sm:p-8">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-lime-300">
+              Certifications
             </p>
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: reduce ? 0 : 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-8% 0px', amount: 0.12 }}
-            transition={{ ...viewTransition(reduce, 0.52), delay: reduce ? 0 : 0.08 }}
-            whileHover={
-              reduce
-                ? undefined
-                : { y: -4, transition: { type: 'spring', stiffness: 400, damping: 28 } }
-            }
-            className={cn(
-              'flex flex-col gap-4 rounded-2xl border p-6 shadow-inner sm:p-7',
-              'border-zinc-200/90 bg-zinc-50/80 dark:border-white/10 dark:bg-zinc-950/50 dark:shadow-[0_0_40px_rgb(139_92_246/0.08)]',
-            )}
-          >
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-violet-700 dark:text-violet-300/95">
-              Highlights
-            </p>
-            <ul className="space-y-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-[0.95rem]">
-              <li className="flex gap-3">
-                <span className="mt-0.5 text-violet-600 dark:text-violet-400" aria-hidden>
-                  ✦
-                </span>
-                <span>Real-time CRUD with Socket.IO (task manager)</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="mt-0.5 text-violet-600 dark:text-violet-400" aria-hidden>
-                  ✦
-                </span>
-                <span>React + TypeScript dashboards (finance)</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="mt-0.5 text-violet-600 dark:text-violet-400" aria-hidden>
-                  ✦
-                </span>
-                <span>Redux-powered CRUD (dashboard)</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="mt-0.5 text-violet-600 dark:text-violet-400" aria-hidden>
-                  ✦
-                </span>
-                <span>Tailwind CSS for layout and UI polish</span>
-              </li>
+            <ul className="mt-5 space-y-3.5">
+              {certifications.map((cert) => (
+                <li
+                  key={cert.title}
+                  className="flex items-start gap-3 rounded-2xl border border-[#e4e2da] bg-[#f7f6f2] p-4 dark:border-white/10 dark:bg-[#0e1015]"
+                >
+                  <span className="mt-0.5 text-emerald-600 dark:text-lime-300" aria-hidden>
+                    ✦
+                  </span>
+                  <div>
+                    <p className="text-sm font-semibold leading-snug text-zinc-900 dark:text-white">{cert.title}</p>
+                    <p className="mt-1 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">{cert.issuer}</p>
+                  </div>
+                </li>
+              ))}
             </ul>
-          </motion.div>
-        </div>
-      </GlassCard>
+          </GlassCard>
+        </motion.div>
+      </div>
     </Section>
   )
 }

@@ -11,23 +11,17 @@ type SectionProps = {
 }
 
 export function Section({ id, children, className, 'aria-label': ariaLabel }: SectionProps) {
-  const reduce = useReducedMotion()
-
   return (
-    <motion.section
+    <section
       id={id}
       aria-label={ariaLabel}
-      initial={{ opacity: 0, y: reduce ? 0 : 32 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-12% 0px -8% 0px', amount: 0.12 }}
-      transition={viewTransition(reduce, 0.68)}
       className={cn(
-        'relative scroll-mt-28 px-4 py-24 sm:px-5 sm:py-28 md:scroll-mt-24 md:px-8 md:py-32 lg:py-36',
+        'relative scroll-mt-20 px-4 py-14 sm:px-5 sm:py-20 md:scroll-mt-20 md:px-8 md:py-24',
         className,
       )}
     >
       <div className="mx-auto max-w-6xl">{children}</div>
-    </motion.section>
+    </section>
   )
 }
 
@@ -35,41 +29,42 @@ type SectionHeadingProps = {
   eyebrow?: string
   title: string
   subtitle?: string
+  className?: string
 }
 
-export function SectionHeading({ eyebrow, title, subtitle }: SectionHeadingProps) {
+export function SectionHeading({ eyebrow, title, subtitle, className }: SectionHeadingProps) {
   const reduce = useReducedMotion()
 
   return (
-    <div className="mb-14 max-w-3xl text-pretty sm:mb-16 md:mb-20 lg:mb-24">
+    <div className={cn('mb-10 max-w-3xl text-pretty sm:mb-12 md:mb-14', className)}>
       {eyebrow ? (
         <motion.p
-          initial={{ opacity: 0, y: reduce ? 0 : 14 }}
+          initial={{ opacity: 0, y: reduce ? 0 : 8 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-10% 0px' }}
-          transition={{ ...viewTransition(reduce, 0.5), delay: reduce ? 0 : 0.02 }}
-          className="mb-4 text-[11px] font-semibold uppercase tracking-[0.22em] text-violet-700 dark:text-violet-300/95 sm:text-xs"
+          viewport={{ once: true, amount: 'some' }}
+          transition={viewTransition(reduce, 0.32)}
+          className="mb-3 inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700 dark:text-lime-300"
         >
-          <span className="mr-2 inline-block h-px w-8 bg-gradient-to-r from-violet-500/80 to-transparent align-middle dark:from-violet-400/80 sm:w-10" />
+          <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-lime-300" aria-hidden />
           {eyebrow}
         </motion.p>
       ) : null}
       <motion.h2
-        initial={{ opacity: 0, y: reduce ? 0 : 18 }}
+        initial={{ opacity: 0, y: reduce ? 0 : 10 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-10% 0px' }}
-        transition={{ ...viewTransition(reduce, 0.58), delay: reduce ? 0 : 0.06 }}
-        className="text-[1.65rem] font-bold leading-[1.12] tracking-[-0.02em] text-zinc-900 dark:text-white sm:text-3xl md:text-4xl lg:text-5xl lg:leading-[1.08]"
+        viewport={{ once: true, amount: 'some' }}
+        transition={{ ...viewTransition(reduce, 0.36), delay: reduce ? 0 : 0.04 }}
+        className="text-[1.75rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-zinc-900 dark:text-[#f4f4ef] sm:text-3xl md:text-4xl lg:text-[2.75rem]"
       >
         {title}
       </motion.h2>
       {subtitle ? (
         <motion.p
-          initial={{ opacity: 0, y: reduce ? 0 : 14 }}
+          initial={{ opacity: 0, y: reduce ? 0 : 8 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-10% 0px' }}
-          transition={{ ...viewTransition(reduce, 0.52), delay: reduce ? 0 : 0.12 }}
-          className="mt-5 max-w-2xl text-base leading-[1.65] text-zinc-600 dark:text-zinc-400 sm:text-[1.05rem] md:text-lg md:leading-relaxed"
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ ...viewTransition(reduce, 0.34), delay: reduce ? 0 : 0.08 }}
+          className="mt-4 max-w-2xl text-base leading-[1.65] text-zinc-600 dark:text-zinc-400 sm:text-[1.05rem]"
         >
           {subtitle}
         </motion.p>

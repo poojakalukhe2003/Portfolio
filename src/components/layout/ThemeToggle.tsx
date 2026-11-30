@@ -12,7 +12,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       onClick={toggleTheme}
       className={cn(
         'relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition duration-300',
-        'border-zinc-200/80 bg-white/80 text-amber-600 shadow-sm hover:border-violet-300/60 hover:bg-white dark:border-white/10 dark:bg-white/[0.06] dark:text-amber-300 dark:shadow-[0_0_20px_rgb(139_92_246/0.15)] dark:hover:border-violet-400/40',
+        'border-[#e4e2da] bg-white/85 text-amber-600 shadow-2xs hover:border-emerald-500/50 hover:bg-white dark:border-white/10 dark:bg-[#13151b] dark:text-lime-300 dark:hover:border-lime-400/45',
         className,
       )}
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}

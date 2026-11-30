@@ -5,25 +5,26 @@ import { cn } from '../../lib/cn'
 import { ThemeToggle } from './ThemeToggle'
 
 const NAV_LINKS = [
-  { id: 'hero', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'hero', label: 'Overview', num: '00' },
+  { id: 'about', label: 'About', num: '01' },
+  { id: 'skills', label: 'Stack', num: '02' },
+  { id: 'projects', label: 'Work', num: '03' },
+  { id: 'experience', label: 'Internships', num: '04' },
+  { id: 'contact', label: 'Contact', num: '05' },
 ] as const
 
 type NavbarProps = {
   activeId: string
+  onOpenCommand: () => void
 }
 
-export function Navbar({ activeId }: NavbarProps) {
+export function Navbar({ activeId, onOpenCommand }: NavbarProps) {
   const reduce = useReducedMotion()
   const [menuOpen, setMenuOpen] = useState(false)
 
   const scrollTo = useCallback((id: string) => {
     const el = document.getElementById(id)
-    el?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    el?.scrollIntoView({ behavior: 'auto', block: 'start' })
     setMenuOpen(false)
   }, [])
 
@@ -45,14 +46,9 @@ export function Navbar({ activeId }: NavbarProps) {
     <header
       className={cn(
         'sticky top-0 z-50 border-b backdrop-blur-2xl backdrop-saturate-150 transition-colors duration-300',
-        'border-zinc-200/80 bg-white/80 shadow-[0_8px_32px_rgb(0_0_0/0.06)] dark:border-white/[0.06] dark:bg-zinc-950/75 dark:shadow-[0_8px_32px_rgb(0_0_0/0.35)]',
-        'dark:[box-shadow:0_8px_32px_rgb(0_0_0/0.35),inset_0_1px_0_0_rgb(255_255_255/0.05)]',
+        'border-[#e4e2da] bg-[#f7f6f2]/85 dark:border-white/[0.08] dark:bg-[#0b0c10]/80',
       )}
     >
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-violet-500/40 to-transparent opacity-80 dark:via-violet-500/35"
-        aria-hidden
-      />
       <nav
         className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:gap-4 md:px-8"
         aria-label="Primary"
@@ -64,22 +60,22 @@ export function Navbar({ activeId }: NavbarProps) {
         >
           <span
             className={cn(
-              'flex h-10 w-10 items-center justify-center rounded-xl border text-sm font-bold transition duration-300',
-              'border-zinc-200 bg-white text-violet-700 shadow-md group-hover:border-violet-300 group-active:scale-[0.97]',
-              'dark:border-white/10 dark:bg-white/[0.06] dark:text-white dark:shadow-[0_0_28px_rgb(139_92_246/0.4)] dark:group-hover:border-violet-400/45',
+              'flex h-10 w-10 items-center justify-center rounded-xl border font-mono text-sm font-bold transition duration-300',
+              'border-[#e4e2da] bg-white text-emerald-700 shadow-xs group-hover:border-emerald-500/50 group-active:scale-[0.97]',
+              'dark:border-white/12 dark:bg-[#13151b] dark:text-lime-300 dark:group-hover:border-lime-400/50',
             )}
           >
             PK
           </span>
           <span className="hidden flex-col sm:flex">
-            <span className="text-sm font-semibold tracking-tight text-zinc-900 dark:text-white">
+            <span className="text-sm font-bold tracking-tight text-zinc-900 dark:text-[#f4f4ef]">
               {profile.name}
             </span>
-            <span className="text-xs text-zinc-500 dark:text-zinc-500">Frontend Developer</span>
+            <span className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">Frontend Engineer</span>
           </span>
         </button>
 
-        <ul className="hidden items-center gap-0.5 md:flex">
+        <ul className="hidden items-center gap-0.5 lg:flex">
           {NAV_LINKS.map((link) => {
             const active = activeId === link.id
             return (
@@ -87,10 +83,11 @@ export function Navbar({ activeId }: NavbarProps) {
                 <button
                   type="button"
                   onClick={() => scrollTo(link.id)}
+                  aria-current={active ? 'location' : undefined}
                   className={cn(
-                    'relative rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors duration-200',
+                    'relative rounded-xl px-3 py-2 text-sm font-medium transition-colors duration-200',
                     active
-                      ? 'text-zinc-900 dark:text-white'
+                      ? 'text-zinc-900 dark:text-[#f4f4ef]'
                       : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100',
                   )}
                 >
@@ -98,16 +95,20 @@ export function Navbar({ activeId }: NavbarProps) {
                     <motion.span
                       layoutId="nav-pill"
                       className={cn(
-                        'absolute inset-0 rounded-xl border shadow-md',
-                        'border-violet-200/80 bg-violet-50/90 dark:border-violet-400/35 dark:bg-white/[0.09] dark:shadow-[0_0_32px_rgb(139_92_246/0.28)]',
-                        'dark:[box-shadow:0_0_32px_rgb(139_92_246/0.28),inset_0_1px_0_0_rgb(255_255_255/0.08)]',
+                        'absolute inset-0 rounded-xl border',
+                        'border-emerald-500/40 bg-emerald-500/10 dark:border-lime-400/35 dark:bg-lime-400/10',
                       )}
                       transition={
                         reduce ? { duration: 0.2 } : { type: 'spring', stiffness: 380, damping: 32 }
                       }
                     />
                   ) : null}
-                  <span className="relative z-10">{link.label}</span>
+                  <span className="relative z-10 flex items-center gap-1.5">
+                    <span className="font-mono text-[10px] text-emerald-700/80 dark:text-lime-300/80">
+                      {link.num}
+                    </span>
+                    {link.label}
+                  </span>
                 </button>
               </li>
             )
@@ -115,31 +116,37 @@ export function Navbar({ activeId }: NavbarProps) {
         </ul>
 
         <div className="flex shrink-0 items-center gap-2">
-          <ThemeToggle />
           <button
             type="button"
-            onClick={() => scrollTo('projects')}
+            onClick={onOpenCommand}
             className={cn(
-              'hidden min-h-[40px] rounded-xl border px-3.5 py-2 text-sm font-medium transition duration-300 sm:inline-flex sm:items-center sm:justify-center',
-              'border-zinc-200/90 bg-white/90 text-zinc-800 shadow-sm hover:border-violet-300 hover:bg-white',
-              'dark:border-white/[0.1] dark:bg-white/[0.05] dark:text-white dark:hover:border-violet-400/35 dark:hover:bg-white/[0.1] dark:hover:shadow-[0_0_24px_rgb(139_92_246/0.15)]',
+              'hidden min-h-[38px] items-center gap-2 rounded-xl border px-3 py-1.5 font-mono text-xs transition sm:inline-flex',
+              'border-[#e4e2da] bg-white/80 text-zinc-600 hover:border-emerald-500/45 hover:text-zinc-900',
+              'dark:border-white/10 dark:bg-[#13151b] dark:text-zinc-400 dark:hover:border-lime-400/40 dark:hover:text-zinc-100',
             )}
+            aria-label="Open quick command palette"
           >
-            View work
+            <span>Menu</span>
+            <kbd className="rounded border border-[#e4e2da] bg-[#f7f6f2] px-1.5 py-0.5 text-[10px] dark:border-white/10 dark:bg-white/5">
+              ⌘K
+            </kbd>
           </button>
+
+          <ThemeToggle />
+
           <button
             type="button"
             onClick={() => scrollTo('contact')}
-            className="hidden min-h-[40px] items-center justify-center rounded-xl bg-gradient-to-r from-violet-600 via-violet-500 to-fuchsia-600 px-3.5 py-2 text-sm font-semibold text-white shadow-lg transition duration-300 hover:brightness-[1.06] active:scale-[0.98] sm:flex dark:shadow-[0_8px_32px_rgb(139_92_246/0.45)] dark:[box-shadow:0_8px_32px_rgb(139_92_246/0.45),inset_0_1px_0_0_rgb(255_255_255/0.15)]"
+            className="hidden min-h-[38px] items-center justify-center rounded-xl bg-zinc-900 px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 active:scale-[0.98] sm:flex dark:bg-lime-300 dark:text-zinc-950 dark:hover:bg-lime-200"
           >
-            Let&apos;s talk
+            Hire / Contact
           </button>
 
           <button
             type="button"
             className={cn(
-              'flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-xl border md:hidden',
-              'border-zinc-200 bg-white/90 text-zinc-800 dark:border-white/10 dark:bg-white/[0.06] dark:text-white',
+              'flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-xl border lg:hidden',
+              'border-[#e4e2da] bg-white/90 text-zinc-800 dark:border-white/10 dark:bg-[#13151b] dark:text-white',
             )}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
@@ -171,7 +178,7 @@ export function Navbar({ activeId }: NavbarProps) {
             <motion.button
               type="button"
               aria-label="Close menu overlay"
-              className="fixed inset-0 z-[60] bg-zinc-950/40 backdrop-blur-sm dark:bg-black/60 md:hidden"
+              className="fixed inset-0 z-[60] bg-zinc-950/40 backdrop-blur-sm dark:bg-black/60 lg:hidden"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -184,16 +191,18 @@ export function Navbar({ activeId }: NavbarProps) {
               aria-modal="true"
               aria-label="Navigation"
               className={cn(
-                'fixed right-0 top-0 z-[70] flex h-full w-[min(100%,20rem)] flex-col border-l shadow-2xl md:hidden',
-                'border-zinc-200/90 bg-white/95 dark:border-white/10 dark:bg-zinc-950/95',
+                'fixed right-0 top-0 z-[70] flex h-full w-[min(100%,20rem)] flex-col border-l shadow-2xl lg:hidden',
+                'border-[#e4e2da] bg-[#f7f6f2] dark:border-white/10 dark:bg-[#0b0c10]',
               )}
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={reduce ? { duration: 0.2 } : { type: 'spring', stiffness: 380, damping: 40 }}
             >
-              <div className="flex items-center justify-between border-b border-zinc-200/80 p-4 dark:border-white/10">
-                <span className="text-sm font-semibold text-zinc-900 dark:text-white">Menu</span>
+              <div className="flex items-center justify-between border-b border-[#e4e2da] p-4 dark:border-white/10">
+                <span className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
+                  Navigation
+                </span>
                 <ThemeToggle />
               </div>
               <nav className="flex flex-1 flex-col gap-1 p-3" aria-label="Mobile primary">
@@ -204,25 +213,37 @@ export function Navbar({ activeId }: NavbarProps) {
                       key={link.id}
                       type="button"
                       onClick={() => scrollTo(link.id)}
+                      aria-current={active ? 'location' : undefined}
                       className={cn(
-                        'rounded-xl px-4 py-3.5 text-left text-base font-medium transition',
+                        'flex items-center gap-3 rounded-xl px-4 py-3.5 text-left text-base font-medium transition',
                         active
-                          ? 'bg-violet-100 text-violet-900 dark:bg-white/10 dark:text-white'
-                          : 'text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-white/5',
+                          ? 'bg-emerald-500/15 text-emerald-900 dark:bg-lime-400/15 dark:text-lime-200'
+                          : 'text-zinc-700 hover:bg-black/5 dark:text-zinc-300 dark:hover:bg-white/5',
                       )}
                     >
+                      <span className="font-mono text-xs text-emerald-700 dark:text-lime-300">{link.num}</span>
                       {link.label}
                     </button>
                   )
                 })}
               </nav>
-              <div className="border-t border-zinc-200/80 p-4 dark:border-white/10">
+              <div className="space-y-2 border-t border-[#e4e2da] p-4 dark:border-white/10">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false)
+                    onOpenCommand()
+                  }}
+                  className="w-full rounded-xl border border-[#e4e2da] bg-white py-3 font-mono text-xs font-semibold text-zinc-800 dark:border-white/10 dark:bg-white/5 dark:text-zinc-200"
+                >
+                  Open Quick Palette (⌘K)
+                </button>
                 <button
                   type="button"
                   onClick={() => scrollTo('contact')}
-                  className="w-full rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 py-3.5 text-sm font-semibold text-white shadow-lg"
+                  className="w-full rounded-xl bg-zinc-900 py-3.5 text-sm font-semibold text-white shadow-lg dark:bg-lime-300 dark:text-zinc-950"
                 >
-                  Let&apos;s talk
+                  Hire / Contact
                 </button>
               </div>
             </motion.div>
