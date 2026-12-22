@@ -1,6 +1,6 @@
 import { useState, type MouseEvent } from 'react'
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
-import { developerMetrics, education, profile } from '../../data/profile'
+import { education, profile } from '../../data/profile'
 import { experience } from '../../data/experience'
 import { hasLiveUrl, projects } from '../../data/projects'
 import { useSpotlight } from '../../hooks/useSpotlight'
@@ -164,25 +164,17 @@ export function HeroWorkbench() {
                     <span className="text-amber-700 dark:text-amber-300">&apos;Next.js&apos;</span>,{' '}
                     <span className="text-amber-700 dark:text-amber-300">&apos;TypeScript&apos;</span>],
                   </p>
+                  <p className="pl-4">
+                    <span className="text-zinc-500">status:</span>{' '}
+                    <span className="text-emerald-700 dark:text-emerald-300">
+                      &apos;Open to Frontend &amp; Full-Stack Roles&apos;
+                    </span>
+                    ,
+                  </p>
                   <p>{'}'}</p>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2.5 pt-2 font-sans">
-                  {developerMetrics.slice(0, 2).map((metric) => (
-                    <div
-                      key={metric.label}
-                      className="min-w-0 rounded-2xl border border-[#e4e2da] bg-[#f7f6f2] p-3 dark:border-white/[0.08] dark:bg-white/[0.04]"
-                    >
-                      <p className="truncate font-mono text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                        {metric.label}
-                      </p>
-                      <p className="mt-1 text-sm font-bold text-zinc-900 dark:text-white sm:text-base">{metric.value}</p>
-                      <p className="text-[11px] leading-snug text-zinc-600 dark:text-zinc-400">{metric.detail}</p>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2 pt-1 font-sans">
+                <div className="flex flex-wrap items-center gap-2 pt-2 font-sans">
                   <button
                     type="button"
                     onClick={copyEmail}

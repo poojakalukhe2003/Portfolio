@@ -1,5 +1,3 @@
-import { profile } from './profile'
-
 export type ProjectCategory = 'frontend' | 'fullstack'
 
 export type Project = {
@@ -11,9 +9,9 @@ export type Project = {
   image?: string
   stack: string[]
   github: string
-  githubLabel?: string
   live: string
   highlight?: boolean
+  autoSynced?: boolean
 }
 
 export const projects: Project[] = [
@@ -21,30 +19,61 @@ export const projects: Project[] = [
     id: 'task-manager',
     title: 'Collaborative Task Manager',
     category: 'fullstack',
-    description: 'Real-time task manager with CRUD operations and live multi-user updates using Socket.IO.',
+    description:
+      'Full-stack collaborative task management app built with React, TypeScript, Node.js, Express, Prisma, PostgreSQL, and Socket.IO.',
     highlights: [
-      'Built a real-time collaborative task management application using React and TypeScript.',
-      'Implemented task CRUD operations, filtering, sorting, and live status updates.',
-      'Integrated Socket.IO to enable live updates across connected users with responsive UI.',
+      'Built real-time multi-user task collaboration with live status synchronization via Socket.IO.',
+      'Implemented RESTful backend APIs using Node.js, Express, TypeScript, Prisma, and PostgreSQL.',
+      'Crafted a responsive React + Tailwind CSS + Framer Motion UI with Axios API integration.',
     ],
     image: '/projects/collaborative-task-manager.jpeg',
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Socket.IO'],
+    stack: ['React', 'TypeScript', 'Node.js', 'Express', 'Prisma', 'PostgreSQL', 'Socket.IO'],
     github: 'https://github.com/poojakalukhe2003/collaborative-task-manager',
     live: '',
     highlight: true,
+  },
+  {
+    id: 'orbithire',
+    title: 'OrbitHire — Job Application Command Center',
+    category: 'frontend',
+    description:
+      'Modern, responsive job application tracker dashboard built with Next.js App Router, React 19, TypeScript, Tailwind CSS, and Framer Motion.',
+    highlights: [
+      'Designed an interactive job application command center replacing static spreadsheets.',
+      'Built with Next.js App Router, React 19, strict TypeScript, and smooth Framer Motion transitions.',
+      'Deployed live on Vercel for fast desktop and mobile access.',
+    ],
+    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
+    github: 'https://github.com/poojakalukhe2003/OrbitHire',
+    live: 'https://orbit-hire-ten.vercel.app',
+  },
+  {
+    id: 'sushant-mobile',
+    title: 'Sushant Mobile — Bilingual Storefront & Control Desk',
+    category: 'frontend',
+    description:
+      'Responsive bilingual (Marathi / English) storefront and PIN-protected Owner Control Desk with light/dark themes and PDF invoice generation.',
+    highlights: [
+      'Built a bilingual Marathi & English customer storefront for Sushant Mobile with custom branding.',
+      'Implemented a PIN-protected Owner Control Desk and PDF export workflows using jsPDF.',
+      'Styled with Tailwind CSS, React, and TypeScript supporting both light and dark themes.',
+    ],
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'jsPDF'],
+    github: 'https://github.com/poojakalukhe2003/sushant-mobile',
+    live: 'https://sushant-mobile.vercel.app',
   },
   {
     id: 'looply',
     title: 'Looply — Customer Feedback SaaS',
     category: 'frontend',
     description:
-      'Responsive customer feedback SaaS landing page crafted with React, TypeScript, and Tailwind CSS.',
+      'Responsive customer feedback management SaaS platform concept helping teams collect feedback, explore insights, and visualize sentiment.',
     highlights: [
-      'Built a clean, high-converting SaaS landing page layout with responsive breakpoints.',
-      'Implemented modular React + TypeScript sections with crisp Tailwind CSS styling.',
-      'Deployed live on Vercel for instant desktop and mobile access.',
+      'Built a responsive SaaS landing experience with Framer Motion animations and Recharts visuals.',
+      'Structured modular React + TypeScript components styled with Tailwind CSS.',
+      'Deployed live on Vercel for instant desktop and mobile preview.',
     ],
-    stack: ['React', 'TypeScript', 'Tailwind CSS'],
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Recharts'],
     github: 'https://github.com/poojakalukhe2003/looply',
     live: 'https://looply-kappa.vercel.app',
   },
@@ -52,14 +81,15 @@ export const projects: Project[] = [
     id: 'finance-dashboard',
     title: 'Finance Dashboard',
     category: 'frontend',
-    description: 'Interactive financial tracking dashboard focused on clear data hierarchy and responsive views.',
+    description:
+      'Production-style personal finance dashboard built with React, TypeScript, Zustand, Recharts, Tailwind CSS, and role-based permissions.',
     highlights: [
-      'Designed clear visual summaries for transactions, categories, and financial tracking.',
-      'Built modular TypeScript + React UI components for predictable state and responsive layout.',
-      'Deployed live on Vercel with fast client-side rendering.',
+      'Architected strict TypeScript models, role-based permission checks, and an async mock API layer.',
+      'Visualized financial metrics with Recharts and smooth Framer Motion transitions.',
+      'Included unit tests with Vitest and deployed live on Vercel.',
     ],
     image: '/projects/finance-dashboard.jpeg',
-    stack: ['React', 'TypeScript'],
+    stack: ['React', 'TypeScript', 'Zustand', 'Recharts', 'Tailwind CSS', 'Vitest'],
     github: 'https://github.com/poojakalukhe2003/Finance-Dashboard',
     live: 'https://finance-dashboard-gold-kappa.vercel.app',
   },
@@ -67,13 +97,14 @@ export const projects: Project[] = [
     id: 'redux-crud',
     title: 'Redux CRUD Dashboard',
     category: 'frontend',
-    description: 'Predictable state-driven CRUD dashboard powered by Redux slices and clean table workflows.',
+    description:
+      'React dashboard fetching public REST API data and performing full Create, Read, Update, and Delete workflows via Redux Toolkit.',
     highlights: [
-      'Centralized create, read, update, and delete state transitions with Redux.',
-      'Kept UI responsive and predictable across modal and form interactions.',
+      'Centralized async API fetching and CRUD state transitions using Redux Toolkit and Axios.',
+      'Built modal-based add/edit forms, record deletion, and 10-record dashboard pagination.',
     ],
     image: '/projects/redux-dashboard.jpeg',
-    stack: ['React', 'Redux', 'JavaScript'],
+    stack: ['React', 'Redux Toolkit', 'JavaScript', 'Axios'],
     github: 'https://github.com/poojakalukhe2003/redux-crud-dashboard',
     live: '',
   },
@@ -81,45 +112,42 @@ export const projects: Project[] = [
     id: 'auto-botwa',
     title: 'Auto-BotWA Frontend',
     category: 'frontend',
-    description: 'Responsive automation web interface and landing experience deployed on Vercel.',
+    description:
+      'Responsive Next.js and Tailwind CSS frontend interface for the Auto-BotWA web application deployed on Vercel.',
     highlights: [
-      'Built clean multi-section frontend workflows using modern JavaScript and responsive layout patterns.',
-      'Deployed both application frontend and product landing pages on Vercel.',
+      'Built clean multi-section UI workflows with Next.js, React, and Tailwind CSS.',
+      'Deployed live on Vercel for responsive desktop and mobile access.',
     ],
-    stack: ['React', 'JavaScript', 'Tailwind CSS'],
+    stack: ['Next.js', 'React', 'JavaScript', 'Tailwind CSS'],
     github: 'https://github.com/poojakalukhe2003/auto-botwa-frontend',
     live: 'https://auto-botwa-frontend.vercel.app',
   },
   {
-    id: 'ecommerce-platform',
-    title: 'E-Commerce Website Development',
-    category: 'fullstack',
+    id: 'artwork-datatable',
+    title: 'React Artwork Datatable',
+    category: 'frontend',
     description:
-      'Responsive e-commerce web application with authentication, product catalog, and persistent cart flows.',
+      'Artwork explorer integrating the Art Institute of Chicago API with server-side pagination and persistent row selection using PrimeReact.',
     highlights: [
-      'Built responsive storefront views, user authentication, product listings, and interactive cart flows.',
-      'Implemented persistent cart state and client-side form validation using browser storage.',
-      'Connected React + Bootstrap UI to Node.js and MongoDB backend endpoints.',
+      'Fetched paginated artwork records on demand from the Art Institute of Chicago public API via Axios.',
+      'Built server-side pagination and persistent row selection with PrimeReact DataTable, TypeScript, and Tailwind CSS.',
     ],
-    stack: ['React', 'JavaScript', 'Bootstrap', 'Node.js', 'MongoDB'],
-    github: `${profile.github}?tab=repositories`,
-    githubLabel: 'View GitHub ↗',
+    stack: ['React', 'TypeScript', 'PrimeReact', 'Tailwind CSS', 'Axios'],
+    github: 'https://github.com/poojakalukhe2003/react-artwork-datatable',
     live: '',
   },
   {
-    id: 'housing-society',
-    title: 'Housing Society Management System',
+    id: 'django-rest-api',
+    title: 'Django REST API Demo',
     category: 'fullstack',
     description:
-      'Full-stack society operations portal with login, maintenance tracking, and member management.',
+      'Clean, scalable Django REST Framework backend demonstrating RESTful CRUD APIs, third-party API integration, and database-driven reporting.',
     highlights: [
-      'Built frontend interfaces and integrated a MySQL database for core society modules.',
-      'Designed structured UI workflows for login, maintenance billing tracking, and member management.',
-      'Implemented server-side request handling using Java, JSP, and Servlets.',
+      'Built RESTful CRUD endpoints following Django REST Framework best practices.',
+      'Integrated third-party APIs and PostgreSQL-ready database-driven reporting.',
     ],
-    stack: ['Java', 'JSP', 'Servlets', 'MySQL'],
-    github: `${profile.github}?tab=repositories`,
-    githubLabel: 'View GitHub ↗',
+    stack: ['Python', 'Django REST', 'PostgreSQL', 'REST API'],
+    github: 'https://github.com/poojakalukhe2003/django-rest-api-demo',
     live: '',
   },
 ]

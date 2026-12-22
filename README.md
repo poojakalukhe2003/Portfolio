@@ -16,7 +16,7 @@ A modern, interactive, and responsive software developer portfolio built with **
 - **Sticky Navigation & Scroll Progress**: Responsive sticky navbar, mobile drawer, top scroll progress indicator, and Back-to-Top button.
 - **About, Education & Certifications**: Asymmetric bento layout featuring B.E. AI & Data Science metrics, academic background, and Udemy/Coursera certifications.
 - **Technical Stack Showcase**: Categorized 16-skill grid (`React`, `Next.js`, `TypeScript`, `Tailwind CSS`, `Redux`, `Node.js`, `Java`, `Socket.IO`, `MySQL`, `MongoDB`, etc.) with an infinite tech marquee.
-- **Filterable Projects & Highlights Modal**: Category filters (`All Work`, `Full-Stack & Real-Time`, `Frontend & UI`), 3D card hover spotlight, live deployment badges, and an accessible `Key Highlights` modal.
+- **Filterable Projects & Highlights Modal**: Category filters (`All Work`, `Full-Stack & Real-Time`, `Frontend & UI`), 3D card hover spotlight, live deployment badges, an accessible `Key Highlights` modal, and **automatic GitHub repo & live screenshot syncing** (`useGitHubProjects` + Microlink live preview screenshots) so new public GitHub repositories with a live Vercel/homepage URL appear with an auto-captured screenshot without code edits.
 - **Experience Timeline**: Scroll-linked progress beam covering Apprenticeship (`thinkbridge`) and Frontend/Web Internships (`Ghackk Technologies`, `AjSpire Private Limited`, `Unified Mentor`), plus an expandable view for earlier 2023–2024 internships.
 - **Contact Form & Resume Support**: Direct EmailJS integration with copy-email button, mailto fallback, and `/resume.pdf` download.
 
@@ -42,7 +42,7 @@ src/
 │   └── ui/             # GlassCard
 ├── context/            # ThemeProvider & theme hooks
 ├── data/               # profile.ts, experience.ts, projects.ts, skills.ts, contact.ts
-├── hooks/              # useActiveSection, useSpotlight
+├── hooks/              # useActiveSection, useSpotlight, useGitHubProjects
 ├── lib/                # cn, motion helpers
 ├── App.tsx
 └── main.tsx

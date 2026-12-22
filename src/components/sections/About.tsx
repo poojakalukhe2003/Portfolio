@@ -1,5 +1,24 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { certifications, developerMetrics, education, profile } from '../../data/profile'
+import { certifications, education, profile } from '../../data/profile'
+
+const CORE_STRENGTHS = [
+  {
+    title: 'UI Systems & Figma-to-Code',
+    detail: 'Modular React & Next.js component libraries built for reuse and consistency.',
+  },
+  {
+    title: 'State & Real-Time Apps',
+    detail: 'Predictable Redux workflows and live multi-user sync via Socket.IO.',
+  },
+  {
+    title: 'Backend & SQL Integration',
+    detail: 'RESTful CRUD flows backed by Node.js, Java, MySQL, and MongoDB.',
+  },
+  {
+    title: 'Responsive & Accessible UX',
+    detail: 'Mobile-first Tailwind CSS layouts with reduced-motion and keyboard support.',
+  },
+] as const
 import { staggerDelay, viewTransition } from '../../lib/motion'
 import { Section, SectionHeading } from '../layout/Section'
 import { GlassCard } from '../ui/GlassCard'
@@ -80,21 +99,18 @@ export function About() {
         >
           <GlassCard className="h-full p-5 sm:p-8">
             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-lime-300">
-              Engineering Snapshot
+              Core Strengths
             </p>
-            <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-3.5">
-              {developerMetrics.map((metric) => (
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-3.5">
+              {CORE_STRENGTHS.map((item) => (
                 <div
-                  key={metric.label}
+                  key={item.title}
                   className="min-w-0 rounded-2xl border border-[#e4e2da] bg-[#f7f6f2] p-3.5 dark:border-white/10 dark:bg-[#0e1015] sm:p-4"
                 >
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                    {metric.label}
+                  <p className="text-sm font-bold tracking-tight text-zinc-900 dark:text-[#f4f4ef]">
+                    {item.title}
                   </p>
-                  <p className="mt-1.5 text-lg font-extrabold tracking-tight text-zinc-900 dark:text-[#f4f4ef] sm:text-xl">
-                    {metric.value}
-                  </p>
-                  <p className="mt-0.5 text-xs text-zinc-600 dark:text-zinc-400">{metric.detail}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">{item.detail}</p>
                 </div>
               ))}
             </div>

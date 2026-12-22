@@ -1,6 +1,7 @@
 import { useEffect, useState, type MouseEvent } from 'react'
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
-import { hasLiveUrl, projects, type Project, type ProjectCategory } from '../../data/projects'
+import { hasLiveUrl, type Project, type ProjectCategory } from '../../data/projects'
+import { useGitHubProjects } from '../../hooks/useGitHubProjects'
 import { useSpotlight } from '../../hooks/useSpotlight'
 import { staggerDelay, viewTransition } from '../../lib/motion'
 import { cn } from '../../lib/cn'
@@ -14,15 +15,29 @@ const FILTERS: { id: FilterOption; label: string }[] = [
   { id: 'frontend', label: 'Frontend & UI' },
 ]
 
-function ProjectVisual({ project, index }: { project: Project; index: number }) {
-  const num = String(index + 1).padStart(2, '0')
+function getAutoScreenshotUrl(liveUrl: string): string {
+  return `https://api.microlink.io/?url=${encodeURIComponent(liveUrl)}&screenshot=true&meta=false&embed=screenshot.url&viewport.width=1280&viewport.height=800`
+}
 
-  if (project.image) {
+function ProjectVisual({
+  project,
+  index,
+  featuredSpan,
+}: {
+  project: Project
+  index: number
+  featuredSpan: boolean
+}) {
+  const [imgError, setImgError] = useState(false)
+  const num = String(index + 1).padStart(2, '0')
+  const imageSrc = project.image || (hasLiveUrl(project.live) ? getAutoScreenshotUrl(project.live) : '')
+
+  if (imageSrc && !imgError) {
     return (
       <div
         className={cn(
-          'relative overflow-hidden bg-zinc-100 dark:bg-zinc-900/50',
-          project.highlight ? 'min-h-[220px] md:min-h-[300px]' : 'aspect-[16/10] sm:aspect-[16/9]',
+          'relative overflow-hidden bg-gradient-to-br from-emerald-500/10 via-[#f7f6f2] to-amber-400/10 dark:from-emerald-500/12 dark:via-[#0e1015] dark:to-lime-400/8',
+          featuredSpan ? 'min-h-[220px] md:min-h-[300px]' : 'aspect-[16/10] sm:aspect-[16/9]',
         )}
       >
         <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-white/90 via-white/10 to-transparent opacity-90 transition-opacity duration-500 group-hover/card:opacity-65 dark:from-[#13151b] dark:via-[#13151b]/20" />
@@ -30,9 +45,10 @@ function ProjectVisual({ project, index }: { project: Project; index: number }) 
           {num}
         </span>
         <img
-          src={project.image}
+          src={imageSrc}
           alt={project.title}
           loading="lazy"
+          onError={() => setImgError(true)}
           className="h-full w-full object-cover transition-[transform,filter] duration-700 ease-out will-change-transform group-hover/card:scale-[1.06] motion-reduce:transition-none"
         />
       </div>
@@ -43,7 +59,7 @@ function ProjectVisual({ project, index }: { project: Project; index: number }) 
     <div
       className={cn(
         'relative flex flex-col justify-between overflow-hidden border-b border-[#e4e2da] bg-gradient-to-br from-emerald-500/10 via-[#f7f6f2] to-amber-400/10 p-6 dark:border-white/[0.08] dark:from-emerald-500/12 dark:via-[#0e1015] dark:to-lime-400/8',
-        project.highlight ? 'min-h-[220px] md:min-h-[300px]' : 'aspect-[16/10] sm:aspect-[16/9]',
+        featuredSpan ? 'min-h-[220px] md:min-h-[300px] md:border-b-0 md:border-r' : 'aspect-[16/10] sm:aspect-[16/9]',
       )}
     >
       <div
@@ -58,12 +74,12 @@ function ProjectVisual({ project, index }: { project: Project; index: number }) 
         <span className="rounded-lg border border-emerald-500/35 bg-white/85 px-2.5 py-1 font-mono text-[11px] font-bold text-emerald-800 dark:border-lime-400/30 dark:bg-[#13151b]/90 dark:text-lime-300">
           {num} / {project.category === 'fullstack' ? 'FULL-STACK' : 'FRONTEND'}
         </span>
-        <span className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
-          {project.stack.length} modules
-        </span>
       </div>
       <div className="relative z-10 space-y-1.5 rounded-2xl border border-[#e4e2da] bg-white/85 p-3.5 font-mono text-xs text-zinc-700 backdrop-blur-md dark:border-white/10 dark:bg-[#13151b]/85 dark:text-zinc-300">
-        <p className="text-[11px] text-emerald-700 dark:text-lime-300">// architecture summary</p>
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-[11px] text-emerald-700 dark:text-lime-300">// architecture summary</p>
+          <span className="text-[10px] text-zinc-500 dark:text-zinc-400">{project.stack.length} stack tags</span>
+        </div>
         <p className="truncate font-semibold text-zinc-900 dark:text-white">{project.highlights[0]}</p>
       </div>
     </div>
@@ -73,10 +89,12 @@ function ProjectVisual({ project, index }: { project: Project; index: number }) 
 function ProjectCard({
   project,
   index,
+  featuredSpan,
   onSelect,
 }: {
   project: Project
   index: number
+  featuredSpan: boolean
   onSelect: (project: Project) => void
 }) {
   const reduce = useReducedMotion()
@@ -118,7 +136,7 @@ function ProjectCard({
         'group/card relative min-w-0 overflow-hidden rounded-3xl border shadow-sm backdrop-blur-xl transition-[box-shadow,border-color] duration-400',
         'border-[#e4e2da] bg-white/85 hover:border-emerald-500/50 hover:shadow-2xl dark:border-white/[0.09] dark:bg-[#13151b]/85',
         'dark:hover:border-lime-400/35 dark:hover:shadow-[0_24px_72px_rgb(0_0_0/0.55),0_0_48px_rgb(16_185_129/0.12)]',
-        project.highlight &&
+        featuredSpan &&
           'ring-1 ring-emerald-500/35 dark:ring-lime-400/30 md:col-span-2 md:grid md:grid-cols-2 md:gap-0',
       )}
     >
@@ -137,6 +155,11 @@ function ProjectCard({
             Live
           </span>
         ) : null}
+        {project.autoSynced ? (
+          <span className="rounded-full border border-emerald-500/35 bg-white/95 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-700 backdrop-blur-md dark:border-lime-400/30 dark:bg-[#0b0c10]/90 dark:text-lime-300">
+            GitHub Synced
+          </span>
+        ) : null}
         {project.highlight ? (
           <span className="rounded-full border border-amber-500/40 bg-amber-50/95 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-amber-800 backdrop-blur-md dark:border-amber-400/40 dark:bg-amber-500/20 dark:text-amber-200">
             Featured
@@ -144,12 +167,12 @@ function ProjectCard({
         ) : null}
       </div>
 
-      <ProjectVisual project={project} index={index} />
+      <ProjectVisual project={project} index={index} featuredSpan={featuredSpan} />
 
       <div
         className={cn(
           'relative z-10 flex flex-col justify-between p-6 sm:p-8',
-          project.highlight && 'md:p-10 lg:p-11',
+          featuredSpan && 'md:p-10 lg:p-11',
         )}
       >
         <div>
@@ -192,7 +215,7 @@ function ProjectCard({
               'border-[#e4e2da] bg-white text-zinc-900 hover:border-emerald-500/50 dark:border-white/[0.12] dark:bg-[#0e1015] dark:text-white dark:hover:border-lime-400/45',
             )}
           >
-            {project.githubLabel ?? 'GitHub ↗'}
+            GitHub ↗
           </motion.a>
           {hasLiveUrl(project.live) ? (
             <motion.a
@@ -214,6 +237,7 @@ function ProjectCard({
 
 export function Projects() {
   const reduce = useReducedMotion()
+  const { projects, syncing, syncedCount, refresh } = useGitHubProjects()
   const [filter, setFilter] = useState<FilterOption>('all')
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
 
@@ -242,11 +266,31 @@ export function Projects() {
           title="Shipped projects & demos"
           subtitle="Live Vercel deployments, real-time Socket.IO collaboration, Redux state management, and full-stack portals."
         />
-        <div
-          role="tablist"
-          aria-label="Filter projects"
-          className="flex w-full max-w-full flex-wrap gap-1.5 rounded-2xl border border-[#e4e2da] bg-white/80 p-1.5 backdrop-blur-xl dark:border-white/10 dark:bg-[#13151b]/80 md:w-fit md:shrink-0"
-        >
+        <div className="flex flex-col items-start gap-2.5 md:items-end">
+          <div className="flex items-center gap-2 font-mono text-[11px] text-zinc-600 dark:text-zinc-400">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e4e2da] bg-white/80 px-2.5 py-1 dark:border-white/10 dark:bg-[#13151b]">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 dark:bg-lime-300" aria-hidden />
+              {syncing
+                ? 'Syncing GitHub…'
+                : syncedCount > 0
+                  ? `Auto-synced +${syncedCount} from GitHub`
+                  : 'Auto-syncs new GitHub repos'}
+            </span>
+            <button
+              type="button"
+              onClick={refresh}
+              disabled={syncing}
+              className="rounded-full border border-[#e4e2da] bg-white/80 px-2.5 py-1 font-semibold text-zinc-700 transition hover:border-emerald-500/50 hover:text-emerald-700 disabled:opacity-50 dark:border-white/10 dark:bg-[#13151b] dark:text-zinc-300 dark:hover:border-lime-400/40 dark:hover:text-lime-300"
+              aria-label="Sync projects from GitHub"
+            >
+              {syncing ? '…' : 'Sync ↻'}
+            </button>
+          </div>
+          <div
+            role="tablist"
+            aria-label="Filter projects"
+            className="flex w-full max-w-full flex-wrap gap-1.5 rounded-2xl border border-[#e4e2da] bg-white/80 p-1.5 backdrop-blur-xl dark:border-white/10 dark:bg-[#13151b]/80 md:w-fit md:shrink-0"
+          >
           {FILTERS.map((item) => {
             const active = filter === item.id
             return (
@@ -274,12 +318,19 @@ export function Projects() {
               </button>
             )
           })}
+          </div>
         </div>
       </div>
 
       <div className="grid gap-6 sm:gap-8 md:grid-cols-2">
         {filtered.map((project, index) => (
-          <ProjectCard key={project.id} project={project} index={index} onSelect={setSelectedProject} />
+          <ProjectCard
+            key={project.id}
+            project={project}
+            index={index}
+            featuredSpan={index === 0 && filtered.length % 2 === 1}
+            onSelect={setSelectedProject}
+          />
         ))}
       </div>
 
@@ -368,7 +419,7 @@ export function Projects() {
                   rel="noreferrer"
                   className="inline-flex min-h-[42px] items-center justify-center rounded-xl bg-zinc-900 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 dark:bg-lime-300 dark:text-zinc-950 dark:hover:bg-lime-200"
                 >
-                  {selectedProject.githubLabel ?? 'Open on GitHub ↗'}
+                  Open on GitHub ↗
                 </a>
                 {hasLiveUrl(selectedProject.live) ? (
                   <a
