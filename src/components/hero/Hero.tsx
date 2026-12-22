@@ -54,26 +54,26 @@ export function Hero() {
       id="hero"
       className="relative scroll-mt-28 overflow-hidden px-4 pb-16 pt-10 sm:px-5 sm:pb-24 sm:pt-14 md:scroll-mt-24 md:px-8 md:pb-28 md:pt-16 lg:pt-20"
     >
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.04fr_0.96fr] lg:gap-12 xl:gap-14">
-        <motion.div variants={container} initial="hidden" animate="show" className="text-left">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1.04fr_0.96fr] lg:gap-12 xl:gap-14">
+        <motion.div variants={container} initial="hidden" animate="show" className="min-w-0 text-left">
           <motion.p
             variants={item}
             className={cn(
-              'mb-5 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-xs font-medium shadow-2xs backdrop-blur-xl',
+              'mb-5 inline-flex max-w-full flex-wrap items-center gap-2 rounded-2xl border px-3 py-1.5 font-mono text-[11px] font-medium leading-snug shadow-2xs backdrop-blur-xl sm:rounded-full sm:px-3.5 sm:text-xs',
               'border-[#e4e2da] bg-white/85 text-zinc-800',
               'dark:border-white/[0.1] dark:bg-[#13151b]/90 dark:text-zinc-200',
             )}
           >
-            <span className="relative flex h-2 w-2">
+            <span className="relative flex h-2 w-2 shrink-0">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/60 opacity-70 motion-reduce:hidden" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500 dark:bg-lime-300" />
             </span>
-            {profile.roleBadge}
+            <span className="min-w-0 break-words">{profile.roleBadge}</span>
           </motion.p>
 
           <motion.h1
             variants={item}
-            className="text-pretty text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.04em] text-zinc-900 dark:text-[#f4f4ef] sm:text-5xl lg:text-[3.5rem] xl:text-[3.85rem]"
+            className="text-pretty text-[2.15rem] font-extrabold leading-[1.06] tracking-[-0.04em] text-zinc-900 dark:text-[#f4f4ef] sm:text-5xl lg:text-[3.5rem] xl:text-[3.85rem]"
           >
             {firstName}{' '}
             <span className="bg-gradient-to-r from-emerald-700 via-emerald-500 to-teal-600 bg-clip-text text-transparent dark:from-lime-200 dark:via-lime-300 dark:to-emerald-300">
@@ -81,7 +81,7 @@ export function Hero() {
             </span>
           </motion.h1>
 
-          <motion.div variants={item} className="mt-4 h-7 overflow-hidden">
+          <motion.div variants={item} className="mt-4 min-h-7 overflow-hidden">
             <AnimatePresence mode="wait">
               <motion.p
                 key={SPECIALTIES[roleIndex]}
@@ -89,7 +89,7 @@ export function Hero() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: reduce ? 0 : -12 }}
                 transition={{ duration: reduce ? 0.05 : 0.28 }}
-                className="font-mono text-sm font-semibold tracking-tight text-emerald-700 dark:text-lime-300 sm:text-base"
+                className="font-mono text-[13px] font-semibold leading-snug tracking-tight text-emerald-700 dark:text-lime-300 sm:text-base"
               >
                 &gt; {SPECIALTIES[roleIndex]}
               </motion.p>
@@ -152,14 +152,14 @@ export function Hero() {
             className="mt-10 grid grid-cols-2 gap-4 border-t border-[#e4e2da] pt-8 dark:border-white/[0.08] sm:grid-cols-4 sm:gap-6"
           >
             {developerMetrics.map((metric) => (
-              <div key={metric.label}>
+              <div key={metric.label} className="min-w-0">
                 <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-500">
                   {metric.label}
                 </p>
                 <p className="mt-1 text-base font-extrabold text-zinc-900 dark:text-[#f4f4ef] sm:text-lg">
                   {metric.value}
                 </p>
-                <p className="text-xs text-zinc-600 dark:text-zinc-400">{metric.detail}</p>
+                <p className="text-xs leading-snug text-zinc-600 dark:text-zinc-400">{metric.detail}</p>
               </div>
             ))}
           </motion.div>
@@ -169,7 +169,7 @@ export function Hero() {
           initial={{ opacity: 0, scale: reduce ? 1 : 0.95, y: reduce ? 0 : 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: reduce ? 0.01 : 0.65, delay: reduce ? 0 : 0.1, ease: smoothEase }}
-          className="relative w-full max-w-xl justify-self-center lg:max-w-none lg:justify-self-end"
+          className="relative min-w-0 w-full max-w-xl justify-self-center lg:max-w-none lg:justify-self-end"
         >
           <div className="pointer-events-none absolute -inset-4 rounded-[2.25rem] bg-gradient-to-br from-emerald-500/18 via-transparent to-lime-400/14 blur-2xl dark:from-emerald-500/20 dark:to-lime-400/15" />
           <HeroWorkbench />

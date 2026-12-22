@@ -21,9 +21,9 @@ export function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-8% 0px', amount: 0.1 }}
           transition={viewTransition(reduce, 0.55)}
-          className="lg:col-span-7"
+          className="min-w-0 lg:col-span-7"
         >
-          <GlassCard className="flex h-full flex-col justify-between p-6 sm:p-8 md:p-9">
+          <GlassCard className="flex h-full flex-col justify-between p-5 sm:p-8 md:p-9">
             <div className="space-y-5 text-left text-base leading-[1.75] text-zinc-700 dark:text-zinc-300">
               <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-700 dark:border-lime-400/30 dark:bg-lime-400/10 dark:text-lime-300">
                 Profile Summary
@@ -76,17 +76,17 @@ export function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-8% 0px', amount: 0.1 }}
           transition={{ ...viewTransition(reduce, 0.55), delay: reduce ? 0 : staggerDelay(1, 0.08) }}
-          className="lg:col-span-5"
+          className="min-w-0 lg:col-span-5"
         >
-          <GlassCard className="h-full p-6 sm:p-8">
+          <GlassCard className="h-full p-5 sm:p-8">
             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-lime-300">
               Engineering Snapshot
             </p>
-            <div className="mt-5 grid grid-cols-2 gap-3.5">
+            <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-3.5">
               {developerMetrics.map((metric) => (
                 <div
                   key={metric.label}
-                  className="rounded-2xl border border-[#e4e2da] bg-[#f7f6f2] p-4 dark:border-white/10 dark:bg-[#0e1015]"
+                  className="min-w-0 rounded-2xl border border-[#e4e2da] bg-[#f7f6f2] p-3.5 dark:border-white/10 dark:bg-[#0e1015] sm:p-4"
                 >
                   <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                     {metric.label}
@@ -106,9 +106,9 @@ export function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-8% 0px', amount: 0.1 }}
           transition={{ ...viewTransition(reduce, 0.55), delay: reduce ? 0 : staggerDelay(2, 0.08) }}
-          className="lg:col-span-7"
+          className="min-w-0 lg:col-span-7"
         >
-          <GlassCard className="h-full p-6 sm:p-8">
+          <GlassCard className="h-full p-5 sm:p-8">
             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-lime-300">
               Education
             </p>
@@ -139,9 +139,9 @@ export function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-8% 0px', amount: 0.1 }}
           transition={{ ...viewTransition(reduce, 0.55), delay: reduce ? 0 : staggerDelay(3, 0.08) }}
-          className="lg:col-span-5"
+          className="min-w-0 lg:col-span-5"
         >
-          <GlassCard className="h-full p-6 sm:p-8">
+          <GlassCard className="h-full p-5 sm:p-8">
             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-700 dark:text-lime-300">
               Certifications
             </p>

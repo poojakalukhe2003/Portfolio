@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { profile } from '../../data/profile'
 import { cn } from '../../lib/cn'
@@ -172,84 +173,101 @@ export function Navbar({ activeId, onOpenCommand }: NavbarProps) {
         </div>
       </nav>
 
-      <AnimatePresence>
-        {menuOpen ? (
-          <>
-            <motion.button
-              type="button"
-              aria-label="Close menu overlay"
-              className="fixed inset-0 z-[60] bg-zinc-950/40 backdrop-blur-sm dark:bg-black/60 lg:hidden"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              onClick={() => setMenuOpen(false)}
-            />
-            <motion.div
-              id="mobile-menu"
-              role="dialog"
-              aria-modal="true"
-              aria-label="Navigation"
-              className={cn(
-                'fixed right-0 top-0 z-[70] flex h-full w-[min(100%,20rem)] flex-col border-l shadow-2xl lg:hidden',
-                'border-[#e4e2da] bg-[#f7f6f2] dark:border-white/10 dark:bg-[#0b0c10]',
-              )}
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={reduce ? { duration: 0.2 } : { type: 'spring', stiffness: 380, damping: 40 }}
-            >
-              <div className="flex items-center justify-between border-b border-[#e4e2da] p-4 dark:border-white/10">
-                <span className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
-                  Navigation
-                </span>
-                <ThemeToggle />
-              </div>
-              <nav className="flex flex-1 flex-col gap-1 p-3" aria-label="Mobile primary">
-                {NAV_LINKS.map((link) => {
-                  const active = activeId === link.id
-                  return (
-                    <button
-                      key={link.id}
-                      type="button"
-                      onClick={() => scrollTo(link.id)}
-                      aria-current={active ? 'location' : undefined}
-                      className={cn(
-                        'flex items-center gap-3 rounded-xl px-4 py-3.5 text-left text-base font-medium transition',
-                        active
-                          ? 'bg-emerald-500/15 text-emerald-900 dark:bg-lime-400/15 dark:text-lime-200'
-                          : 'text-zinc-700 hover:bg-black/5 dark:text-zinc-300 dark:hover:bg-white/5',
-                      )}
-                    >
-                      <span className="font-mono text-xs text-emerald-700 dark:text-lime-300">{link.num}</span>
-                      {link.label}
-                    </button>
-                  )
-                })}
-              </nav>
-              <div className="space-y-2 border-t border-[#e4e2da] p-4 dark:border-white/10">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMenuOpen(false)
-                    onOpenCommand()
-                  }}
-                  className="w-full rounded-xl border border-[#e4e2da] bg-white py-3 font-mono text-xs font-semibold text-zinc-800 dark:border-white/10 dark:bg-white/5 dark:text-zinc-200"
-                >
-                  Open Quick Palette (⌘K)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollTo('contact')}
-                  className="w-full rounded-xl bg-zinc-900 py-3.5 text-sm font-semibold text-white shadow-lg dark:bg-lime-300 dark:text-zinc-950"
-                >
-                  Hire / Contact
-                </button>
-              </div>
-            </motion.div>
-          </>
-        ) : null}
-      </AnimatePresence>
+      {typeof document !== 'undefined'
+        ? createPortal(
+            <AnimatePresence>
+              {menuOpen ? (
+                <>
+                  <motion.button
+                    type="button"
+                    aria-label="Close menu overlay"
+                    className="fixed inset-0 z-[90] bg-zinc-950/60 backdrop-blur-sm dark:bg-black/75 lg:hidden"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.2 }}
+                    onClick={() => setMenuOpen(false)}
+                  />
+                  <motion.div
+                    id="mobile-menu"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label="Navigation"
+                    className={cn(
+                      'fixed right-0 top-0 z-[95] flex h-[100dvh] w-[min(86vw,20rem)] flex-col overflow-y-auto border-l shadow-2xl lg:hidden',
+                      'border-[#e4e2da] bg-[#f7f6f2] dark:border-white/10 dark:bg-[#0b0c10]',
+                    )}
+                    initial={{ x: '100%' }}
+                    animate={{ x: 0 }}
+                    exit={{ x: '100%' }}
+                    transition={reduce ? { duration: 0.2 } : { type: 'spring', stiffness: 380, damping: 40 }}
+                  >
+                    <div className="flex items-center justify-between border-b border-[#e4e2da] px-4 py-3.5 dark:border-white/10">
+                      <span className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
+                        Navigation
+                      </span>
+                      <div className="flex items-center gap-2">
+                        <ThemeToggle />
+                        <button
+                          type="button"
+                          onClick={() => setMenuOpen(false)}
+                          aria-label="Close navigation menu"
+                          className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#e4e2da] bg-white text-zinc-700 transition hover:bg-zinc-100 dark:border-white/10 dark:bg-[#13151b] dark:text-zinc-200 dark:hover:bg-white/10"
+                        >
+                          ✕
+                        </button>
+                      </div>
+                    </div>
+                    <nav className="flex flex-1 flex-col gap-1 p-3" aria-label="Mobile primary">
+                      {NAV_LINKS.map((link) => {
+                        const active = activeId === link.id
+                        return (
+                          <button
+                            key={link.id}
+                            type="button"
+                            onClick={() => scrollTo(link.id)}
+                            aria-current={active ? 'location' : undefined}
+                            className={cn(
+                              'flex items-center gap-3 rounded-xl px-4 py-3.5 text-left text-base font-medium transition',
+                              active
+                                ? 'bg-emerald-500/15 text-emerald-900 dark:bg-lime-400/15 dark:text-lime-200'
+                                : 'text-zinc-700 hover:bg-black/5 dark:text-zinc-300 dark:hover:bg-white/5',
+                            )}
+                          >
+                            <span className="font-mono text-xs text-emerald-700 dark:text-lime-300">
+                              {link.num}
+                            </span>
+                            {link.label}
+                          </button>
+                        )
+                      })}
+                    </nav>
+                    <div className="space-y-2.5 border-t border-[#e4e2da] p-4 dark:border-white/10">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setMenuOpen(false)
+                          onOpenCommand()
+                        }}
+                        className="w-full rounded-xl border border-[#e4e2da] bg-white py-3 font-mono text-xs font-semibold text-zinc-800 dark:border-white/10 dark:bg-white/5 dark:text-zinc-200"
+                      >
+                        Open Quick Palette (⌘K)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => scrollTo('contact')}
+                        className="w-full rounded-xl bg-zinc-900 py-3.5 text-sm font-semibold text-white shadow-lg dark:bg-lime-300 dark:text-zinc-950"
+                      >
+                        Hire / Contact
+                      </button>
+                    </div>
+                  </motion.div>
+                </>
+              ) : null}
+            </AnimatePresence>,
+            document.body,
+          )
+        : null}
     </header>
   )
 }

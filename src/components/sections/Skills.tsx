@@ -78,7 +78,7 @@ export function Skills() {
                 ...viewTransition(reduce, 0.55),
                 delay: reduce ? 0 : staggerDelay(groupIndex, 0.08),
               }}
-              className={cn(isTools && 'lg:col-span-2')}
+              className={cn('min-w-0', isTools && 'lg:col-span-2')}
             >
               <GlassCard className="h-full p-6 sm:p-7">
                 <div className="mb-6 flex items-start justify-between gap-3">

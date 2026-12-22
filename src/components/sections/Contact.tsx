@@ -95,7 +95,7 @@ export function Contact() {
         subtitle="Tell me about the role, timeline, and stack—I typically reply within a day."
       />
       <div className="grid gap-8 lg:grid-cols-[1fr_1.12fr] lg:gap-10">
-        <GlassCard className="p-6 sm:p-8 md:p-9">
+        <GlassCard className="min-w-0 p-5 sm:p-8 md:p-9">
           <h3 className="text-lg font-bold tracking-tight text-zinc-900 dark:text-[#f4f4ef] sm:text-xl">
             Direct lines
           </h3>
@@ -174,7 +174,7 @@ export function Contact() {
           viewport={{ once: true, margin: '-8% 0px', amount: 0.08 }}
           transition={viewTransition(reduce, 0.58)}
           className={cn(
-            'rounded-3xl border p-6 shadow-sm backdrop-blur-xl sm:p-8 md:p-9',
+            'min-w-0 rounded-3xl border p-5 shadow-sm backdrop-blur-xl sm:p-8 md:p-9',
             'border-[#e4e2da] bg-white/85 dark:border-white/[0.09] dark:bg-[#13151b]/85 dark:shadow-[0_14px_48px_rgb(0_0_0/0.45)]',
           )}
         >

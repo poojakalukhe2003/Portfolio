@@ -22,7 +22,7 @@ export function Footer({ onOpenCommand }: FooterProps) {
     <footer className="border-t border-[#e4e2da] bg-[#f1efe8]/80 px-4 py-12 dark:border-white/[0.08] dark:bg-[#0e1015]/90 sm:px-5 md:px-8 md:py-14">
       <div className="mx-auto max-w-6xl">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
-          <div>
+          <div className="min-w-0">
             <div className="flex items-center gap-2.5">
               <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#e4e2da] bg-white font-mono text-xs font-bold text-emerald-700 dark:border-white/12 dark:bg-[#13151b] dark:text-lime-300">
                 PK

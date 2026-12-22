@@ -115,7 +115,7 @@ function ProjectCard({
         delay: reduce ? 0 : staggerDelay(index, 0.06),
       }}
       className={cn(
-        'group/card relative overflow-hidden rounded-3xl border shadow-sm backdrop-blur-xl transition-[box-shadow,border-color] duration-400',
+        'group/card relative min-w-0 overflow-hidden rounded-3xl border shadow-sm backdrop-blur-xl transition-[box-shadow,border-color] duration-400',
         'border-[#e4e2da] bg-white/85 hover:border-emerald-500/50 hover:shadow-2xl dark:border-white/[0.09] dark:bg-[#13151b]/85',
         'dark:hover:border-lime-400/35 dark:hover:shadow-[0_24px_72px_rgb(0_0_0/0.55),0_0_48px_rgb(16_185_129/0.12)]',
         project.highlight &&
@@ -245,7 +245,7 @@ export function Projects() {
         <div
           role="tablist"
           aria-label="Filter projects"
-          className="flex w-fit shrink-0 flex-wrap gap-1.5 rounded-2xl border border-[#e4e2da] bg-white/80 p-1.5 backdrop-blur-xl dark:border-white/10 dark:bg-[#13151b]/80"
+          className="flex w-full max-w-full flex-wrap gap-1.5 rounded-2xl border border-[#e4e2da] bg-white/80 p-1.5 backdrop-blur-xl dark:border-white/10 dark:bg-[#13151b]/80 md:w-fit md:shrink-0"
         >
           {FILTERS.map((item) => {
             const active = filter === item.id

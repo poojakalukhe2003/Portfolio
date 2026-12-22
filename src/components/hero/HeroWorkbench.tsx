@@ -53,13 +53,13 @@ export function HeroWorkbench() {
   const liveProjects = projects.filter((p) => hasLiveUrl(p.live))
 
   return (
-    <div style={{ perspective: 1100 }}>
+    <div className="w-full min-w-0 max-w-full" style={{ perspective: 1100 }}>
       <motion.div
         onMouseMove={onPointerMove}
         onMouseLeave={onPointerLeave}
         style={reduce ? undefined : { rotateX, rotateY, transformStyle: 'preserve-3d' }}
         className={cn(
-          'group/wb relative w-full overflow-hidden rounded-3xl border shadow-2xl backdrop-blur-2xl transition-colors duration-300',
+          'group/wb relative w-full min-w-0 overflow-hidden rounded-3xl border shadow-2xl backdrop-blur-2xl transition-colors duration-300',
           'border-[#e4e2da] bg-white/90 shadow-zinc-900/10',
           'dark:border-white/[0.1] dark:bg-[#13151b]/90 dark:shadow-[0_24px_80px_rgb(0_0_0/0.6)]',
         )}
@@ -127,7 +127,7 @@ export function HeroWorkbench() {
         </div>
 
         {/* Tab Panel Body */}
-        <div className="relative z-20 min-h-[305px] p-5 sm:min-h-[325px] sm:p-6">
+        <div className="relative z-20 min-h-[280px] p-4 sm:min-h-[325px] sm:p-6">
           <AnimatePresence mode="wait">
             {activeTab === 'developer' ? (
               <motion.div
@@ -136,9 +136,9 @@ export function HeroWorkbench() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: reduce ? 0 : -6 }}
                 transition={{ duration: reduce ? 0.1 : 0.22 }}
-                className="space-y-4 font-mono text-xs leading-relaxed sm:text-[13px]"
+                className="min-w-0 space-y-4 font-mono text-[11.5px] leading-relaxed sm:text-[13px]"
               >
-                <div className="space-y-1.5 text-zinc-700 dark:text-zinc-300">
+                <div className="min-w-0 space-y-1.5 break-words text-zinc-700 dark:text-zinc-300">
                   <p>
                     <span className="text-emerald-700 dark:text-lime-300">export const</span>{' '}
                     <span className="text-zinc-900 dark:text-white">engineer</span> = {'{'}
@@ -171,13 +171,13 @@ export function HeroWorkbench() {
                   {developerMetrics.slice(0, 2).map((metric) => (
                     <div
                       key={metric.label}
-                      className="rounded-2xl border border-[#e4e2da] bg-[#f7f6f2] p-3 dark:border-white/[0.08] dark:bg-white/[0.04]"
+                      className="min-w-0 rounded-2xl border border-[#e4e2da] bg-[#f7f6f2] p-3 dark:border-white/[0.08] dark:bg-white/[0.04]"
                     >
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                      <p className="truncate font-mono text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                         {metric.label}
                       </p>
-                      <p className="mt-1 text-base font-bold text-zinc-900 dark:text-white">{metric.value}</p>
-                      <p className="text-[11px] text-zinc-600 dark:text-zinc-400">{metric.detail}</p>
+                      <p className="mt-1 text-sm font-bold text-zinc-900 dark:text-white sm:text-base">{metric.value}</p>
+                      <p className="text-[11px] leading-snug text-zinc-600 dark:text-zinc-400">{metric.detail}</p>
                     </div>
                   ))}
                 </div>
