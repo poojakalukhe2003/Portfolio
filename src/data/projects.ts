@@ -33,6 +33,21 @@ export const projects: Project[] = [
     highlight: true,
   },
   {
+    id: 'shopease',
+    title: 'ShopEase — Full-Stack E-Commerce Platform',
+    category: 'fullstack',
+    description:
+      'Responsive full-stack MERN e-commerce platform built with React, Bootstrap, Node.js, Express, MongoDB, and JWT authentication.',
+    highlights: [
+      'Built product catalog with category quick-pills, search, sorting, wishlist toggling, and a Quick-View product modal.',
+      'Implemented persistent localStorage cart & checkout drafts, server-verified order pricing, and JWT + bcrypt role-based auth.',
+      'Created an Admin Dashboard with customer search, revenue metrics, and live order fulfillment status updates.',
+    ],
+    stack: ['React', 'Bootstrap', 'Node.js', 'Express', 'MongoDB', 'JWT'],
+    github: 'https://github.com/poojakalukhe2003/E-Commerce-web',
+    live: 'https://frontend-main-sage.vercel.app',
+  },
+  {
     id: 'orbithire',
     title: 'OrbitHire — Job Application Command Center',
     category: 'frontend',
